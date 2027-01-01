@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biometric Smart Door Lock | Computer Science Project</title>
+<style>
+:root{--bg:#090d14;--panel:#111a27;--panel2:#172335;--text:#edf3fb;--muted:#a8b6c8;--accent:#55d6be;--accent2:#72a7ff;--border:#29384b;--warn:#ffd166}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Arial,sans-serif}
+header{background:linear-gradient(135deg,#102b38,#101a2d 60%,#182c49);padding:56px 22px 42px;border-bottom:1px solid var(--border)}
+.wrap{max-width:1120px;margin:auto}.tag{color:var(--accent);font-weight:bold;letter-spacing:2px;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(2rem,5vw,3.7rem);line-height:1.12;margin:12px 0}h2{font-size:1.8rem;margin:0 0 14px}h3{margin:0 0 8px;color:#d9e8f7}
+.lead{max-width:760px;color:#c5d2e2;font-size:1.1rem}.pills{display:flex;gap:9px;flex-wrap:wrap;margin-top:24px}.pill{border:1px solid #416075;border-radius:30px;padding:6px 12px;color:#d7e8f5;font-size:13px}
+nav{position:sticky;top:0;z-index:5;background:#0d1420ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--border);overflow:auto}
+nav .wrap{display:flex;gap:6px;padding:10px 14px;white-space:nowrap}nav a{color:var(--muted);text-decoration:none;padding:7px 10px;border-radius:7px;font-size:13px}nav a:hover{background:var(--panel2);color:var(--accent)}
+main{padding:28px 18px 70px}.section{margin:0 0 42px;scroll-margin-top:76px}.intro-grid,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:19px}.card p{color:var(--muted);margin:7px 0 0}.number{font-size:1.6rem;color:var(--accent);font-weight:bold}
+.note{border-left:4px solid var(--accent2);background:#142236;padding:14px 17px;border-radius:8px;color:#d3e2f4;margin:16px 0}.warning{border-left-color:var(--warn);background:#2b2517}
+table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:12px;overflow:hidden}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--border)}th{background:var(--panel2);color:var(--accent)}td{color:#d4deea}tfoot td{font-weight:bold;color:var(--accent)}
+.steps{counter-reset:step}.step{position:relative;padding:0 0 22px 54px;margin:17px 0;border-bottom:1px solid var(--border)}.step:before{counter-increment:step;content:counter(step);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#173c42;color:var(--accent);font-weight:bold}
+code{font-family:Consolas,monospace;color:#9be7d9}pre{background:#070b11;border:1px solid #263449;border-radius:12px;padding:18px;overflow:auto;color:#d8e6f5;font-size:13px;line-height:1.55;white-space:pre}
+.copy{float:right;background:#1a3b42;border:1px solid #39706d;color:#b8fff0;padding:7px 11px;border-radius:7px;cursor:pointer}.copy:hover{background:#24545a}.codehead{display:flex;align-items:center;justify-content:space-between;margin:18px 0 8px;gap:10px}.codehead strong{color:var(--accent)}
+.diagram{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center;margin:20px 0}.node{padding:15px 10px;background:var(--panel2);border:1px solid var(--border);border-radius:10px}.arrow{color:var(--accent);font-size:24px}
+.checklist label{display:block;padding:8px 0;color:#d5dfeb}.checklist input{accent-color:var(--accent);margin-right:9px}
+footer{border-top:1px solid var(--border);padding:25px;text-align:center;color:var(--muted)}
+a{color:var(--accent2)}.small{font-size:13px;color:var(--muted)}.badge{display:inline-block;background:#163b35;color:#9af0d9;border-radius:5px;padding:2px 7px;font-size:12px}
+@media(max-width:600px){header{padding-top:38px}.diagram{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}th,td{padding:9px;font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="tag">BSc Computer Science · Hardware + Software Project</div>
+  <h1>Biometric Smart<br>Door Lock System</h1>
+  <p class="lead">Design and implementation of a fingerprint-based access control system using Arduino. This project demonstrates biometric authentication, embedded programming, electronic control and access security.</p>
+  <div class="pills"><span class="pill">Arduino Uno</span><span class="pill">Fingerprint Sensor</span><span class="pill">C/C++</span><span class="pill">Embedded Systems</span><span class="pill">Access Control</span></div>
+ </div>
+</header>
+<nav><div class="wrap">
+<a href="#overview">Overview</a><a href="#components">Components</a><a href="#connections">Wiring</a><a href="#steps">Build steps</a><a href="#code">Arduino code</a><a href="#enrol">Register fingerprint</a><a href="#testing">Testing</a><a href="#report">Report</a>
+</div></nav>
+<main class="wrap">
+<section class="section" id="overview">
+ <h2>1. Project overview</h2>
+ <div class="intro-grid">
+  <div class="card"><div class="number">01</div><h3>Problem statement</h3><p>Traditional keys can be lost, copied or shared. The project explores a biometric alternative that grants access only to enrolled fingerprints.</p></div>
+  <div class="card"><div class="number">02</div><h3>Objective</h3><p>Build a prototype that captures a fingerprint, checks it against templates stored in the sensor and controls an electronic lock.</p></div>
+  <div class="card"><div class="number">03</div><h3>Computer Science link</h3><p>Embedded C++, serial communication, authentication logic, state handling, access-control decisions and optional event logging.</p></div>
+ </div>
+ <div class="diagram">
+  <div class="node"><b>Fingerprint sensor</b><br><span class="small">Captures and matches finger</span></div><div class="arrow">→</div>
+  <div class="node"><b>Arduino Uno</b><br><span class="small">Runs authentication logic</span></div>
+  <div class="arrow">↓</div><div class="node"><b>Relay module</b><br><span class="small">Switches lock power</span></div><div class="arrow">→</div>
+  <div class="node"><b>Electric lock</b><br><span class="small">Unlocks for a short time</span></div>
+ </div>
+ <div class="note"><b>How it works:</b> The fingerprint module performs fingerprint image processing and template matching internally. Arduino receives the match result and decides whether to activate the relay. The fingerprint templates stay in the sensor module; this example does not upload fingerprints to a web server.</div>
+</section>
+<section class="section" id="components">
+ <h2>2. Components and estimated cost</h2>
+ <p class="small">Indicative India retail estimates only; prices vary by seller, quality and shipping. Confirm voltage and module pin labels before purchase.</p>
+ <table><thead><tr><th>Component</th><th>Qty.</th><th>Estimated cost</th><th>Purpose</th></tr></thead><tbody>
+ <tr><td>Arduino Uno R3 compatible board</td><td>1</td><td>₹300–₹500</td><td>Main controller</td></tr>
+ <tr><td>R307 / AS608 UART fingerprint module</td><td>1</td><td>₹700–₹1,100</td><td>Fingerprint enrolment and matching</td></tr>
+ <tr><td>12 V solenoid bolt lock (or suitable low-voltage lock)</td><td>1</td><td>₹250–₹500</td><td>Door locking mechanism</td></tr>
+ <tr><td>5 V relay module</td><td>1</td><td>₹50–₹120</td><td>Switches lock supply</td></tr>
+ <tr><td>16×2 LCD (optional)</td><td>1</td><td>₹120–₹250</td><td>Status messages</td></tr>
+ <tr><td>Buzzer and LEDs</td><td>1 set</td><td>₹30–₹70</td><td>Audio / visual feedback</td></tr>
+ <tr><td>Breadboard and jumper wires</td><td>1 set</td><td>₹100–₹200</td><td>Prototyping connections</td></tr>
+ <tr><td>Suitable regulated power supply</td><td>1</td><td>₹150–₹300</td><td>Power for lock and circuit</td></tr>
+ <tr><td>Diode, resistors, terminal block and mounting</td><td>1 set</td><td>₹50–₹150</td><td>Protection and assembly</td></tr>
+ </tbody><tfoot><tr><td colspan="2">Approximate total</td><td>₹1,750–₹3,190</td><td>Depends on parts selected</td></tr></tfoot></table>
+ <div class="note warning"><b>Important power safety:</b> Do not power a solenoid lock from an Arduino pin or the Arduino 5 V pin. Use a separate supply rated for the lock. Connect the grounds as required by the relay/driver design. Add suitable flyback protection if using a bare coil and follow the lock manufacturer's wiring diagram. Keep the prototype low-voltage; do not connect it directly to household mains.</div>
+</section>
+<section class="section" id="connections">
+ <h2>3. Wiring and connections</h2>
+ <p>Example below assumes a UART fingerprint module, a 5 V relay board with active-LOW input, and a relay contact arrangement suitable for the lock. Check the exact module documentation: pin order and logic can differ.</p>
+ <table><thead><tr><th>Part pin</th><th>Connect to</th></tr></thead><tbody>
+ <tr><td>Fingerprint VCC</td><td>Correct regulated voltage specified by its datasheet (many breakout boards accept 3.3–5 V)</td></tr>
+ <tr><td>Fingerprint GND</td><td>Arduino GND</td></tr>
+ <tr><td>Fingerprint TX</td><td>Arduino D2 (SoftwareSerial RX)</td></tr>
+ <tr><td>Fingerprint RX</td><td>Arduino D3 (SoftwareSerial TX); use level shifting if required by module</td></tr>
+ <tr><td>Relay VCC / GND</td><td>5 V / GND if the relay board is rated for 5 V</td></tr>
+ <tr><td>Relay IN</td><td>Arduino D8</td></tr>
+ <tr><td>Buzzer +</td><td>Arduino D9 (only if buzzer current is within pin limits; otherwise use a transistor driver)</td></tr>
+ <tr><td>Green LED anode</td><td>D10 through a 220–330 Ω resistor; cathode to GND</td></tr>
+ <tr><td>Red LED anode</td><td>D11 through a 220–330 Ω resistor; cathode to GND</td></tr>
+ </tbody></table>
+ <div class="note"><b>Lock power path:</b> Supply positive → relay COM; relay NO → lock positive; lock negative → supply negative (for a lock that unlocks when powered). Use the relay's normally-open (NO) contact for this example. If your lock is fail-secure/fail-safe or has different polarity, follow its datasheet and adjust the circuit. Do not assume every lock works the same way.</div>
+ <p><b>LCD option:</b> The starter sketch below uses Serial Monitor and LEDs, not an LCD. Add an I²C LCD (often address 0x27 or 0x3F) as a separate enhancement; I²C pins on Uno are SDA=A4 and SCL=A5.</p>
+</section>
+<section class="section" id="steps">
+ <h2>4. Step-by-step construction</h2>
+ <div class="steps">
+  <div class="step"><h3>Plan the prototype</h3><p>Choose the fingerprint module and lock. Read both datasheets. Confirm the lock voltage/current and the fingerprint module's UART voltage and pin order.</p></div>
+  <div class="step"><h3>Prepare the Arduino</h3><p>Install the Arduino IDE, connect the Uno by USB and select the correct board and COM/serial port.</p></div>
+  <div class="step"><h3>Install the fingerprint library</h3><p>In Arduino IDE open Library Manager, search for <code>Adafruit Fingerprint Sensor Library</code> and install it. Install the matching library version if your module requires it.</p></div>
+  <div class="step"><h3>Wire the fingerprint sensor</h3><p>Connect power, ground, TX and RX as listed above. Initially test the sensor without connecting the lock.</p></div>
+  <div class="step"><h3>Enrol a fingerprint</h3><p>Upload the library's enrol example or the enrol sketch below. Register a finger under an ID such as 1. Follow the Serial Monitor prompts.</p></div>
+  <div class="step"><h3>Connect relay and lock</h3><p>After the sensor works, connect the relay input and a suitable separate lock supply. Test relay switching with no lock first, then connect the low-voltage lock.</p></div>
+  <div class="step"><h3>Upload and test the main program</h3><p>Upload the main sketch. Try an enrolled finger and a non-enrolled finger. Confirm that only a match activates the relay.</p></div>
+  <div class="step"><h3>Build the enclosure and document</h3><p>Secure wiring, isolate terminals, mount the sensor and lock safely, and prepare screenshots, circuit diagram, test cases and results for your demonstration.</p></div>
+ </div>
+</section>
+<section class="section" id="code">
+ <h2>5. Main Arduino source code</h2>
+ <p>This starter sketch uses the Adafruit library, UART sensor, relay, buzzer and two LEDs. It assumes the relay is active-LOW and the lock unlocks while powered. Change these settings if your hardware differs.</p>
+ <div class="note warning">Upload the enrolment sketch first and save at least one fingerprint template in the sensor. The main sketch cannot recognise a finger until a template has been enrolled.</div>
+ <div class="codehead"><strong>fingerprint_door_lock.ino</strong><button class="copy" onclick="copyCode('mainCode',this)">Copy code</button></div>
+ <pre id="mainCode"><code>#include &lt;Adafruit_Fingerprint.h&gt;
+#include &lt;SoftwareSerial.h&gt;
+
+// Fingerprint sensor TX -> Arduino D2
+// Fingerprint sensor RX -> Arduino D3
+SoftwareSerial fingerSerial(2, 3); // Arduino RX, TX
+Adafruit_Fingerprint finger = Adafruit_Fingerprint(&amp;fingerSerial);
+
+const int RELAY_PIN = 8;
+const int BUZZER_PIN = 9;
+const int GREEN_LED = 10;
+const int RED_LED = 11;
+
+// Many relay boards are active LOW. Change if yours is active HIGH.
+const int RELAY_UNLOCK = LOW;
+const int RELAY_LOCK = HIGH;
+
+const unsigned long UNLOCK_TIME_MS = 5000;
+
+void lockDoor() {
+  digitalWrite(RELAY_PIN, RELAY_LOCK);
+}
+
+void accessGranted() {
+  Serial.println(\"ACCESS GRANTED - Door unlocked\");
+  digitalWrite(GREEN_LED, HIGH);
+  digitalWrite(RED_LED, LOW);
+  tone(BUZZER_PIN, 1800, 180);
+  digitalWrite(RELAY_PIN, RELAY_UNLOCK);
+  delay(UNLOCK_TIME_MS);
+  lockDoor();
+  digitalWrite(GREEN_LED, LOW);
+  Serial.println(\"Door locked again\");
+}
+
+void accessDenied() {
+  Serial.println(\"ACCESS DENIED - Unknown fingerprint\");
+  digitalWrite(RED_LED, HIGH);
+  digitalWrite(GREEN_LED, LOW);
+  tone(BUZZER_PIN, 450, 700);
+  delay(900);
+  noTone(BUZZER_PIN);
+  digitalWrite(RED_LED, LOW);
+}
+
+int getFingerprintID() {
+  uint8_t p = finger.getImage();
+  if (p == FINGERPRINT_NOFINGER) return -1;
+  if (p != FINGERPRINT_OK) return -2;
+
+  p = finger.image2Tz();
+  if (p != FINGERPRINT_OK) return -2;
+
+  p = finger.fingerSearch();
+  if (p == FINGERPRINT_OK) {
+    Serial.print(\"Matched fingerprint ID: \");
+    Serial.println(finger.fingerID);
+    return finger.fingerID;
+  }
+  if (p == FINGERPRINT_NOTFOUND) return 0;
+  return -2;
+}
+
+void setup() {
+  Serial.begin(9600);
+  fingerSerial.begin(57600);
+
+  pinMode(RELAY_PIN, OUTPUT);
+  pinMode(BUZZER_PIN, OUTPUT);
+  pinMode(GREEN_LED, OUTPUT);
+  pinMode(RED_LED, OUTPUT);
+
+  lockDoor(); // Keep lock in its normal locked state
+  digitalWrite(GREEN_LED, LOW);
+  digitalWrite(RED_LED, LOW);
+
+  finger.begin(57600);
+  Serial.println(\"Starting fingerprint door lock...\");
+
+  if (finger.verifyPassword()) {
+    Serial.println(\"Fingerprint sensor detected.\");
+  } else {
+    Serial.println(\"Sensor not found. Check wiring and baud rate.\");
+    while (true) {
+      digitalWrite(RED_LED, !digitalRead(RED_LED));
+      delay(300);
+    }
+  }
+
+  finger.getTemplateCount();
+  Serial.print(\"Stored fingerprint templates: \");
+  Serial.println(finger.templateCount);
+  Serial.println(\"Place an enrolled finger on the sensor.\");
+}
+
+void loop() {
+  int result = getFingerprintID();
+
+  if (result &gt; 0) {
+    accessGranted();
+    delay(1000);
+  } else if (result == 0) {
+    accessDenied();
+    delay(700);
+  } else if (result == -2) {
+    Serial.println(\"Fingerprint read error. Try again.\");
+    delay(500);
+  }
+
+  delay(100);
+}</code></pre>
+ <p class="small">Note: the sketch treats a no-finger reading as idle. Some sensor/library versions may return different status codes; consult the library examples if your module behaves differently.</p>
+</section>
+<section class="section" id="enrol">
+ <h2>6. Fingerprint registration (enrolment) code</h2>
+ <p>Run this separate sketch to save a fingerprint template in the sensor. Set <code>id</code> to a free number from 1 to the capacity supported by your sensor. Use the Serial Monitor at 9600 baud.</p>
+ <div class="codehead"><strong>enroll_fingerprint.ino</strong><button class="copy" onclick="copyCode('enrolCode',this)">Copy code</button></div>
+ <pre id="enrolCode"><code>#include &lt;Adafruit_Fingerprint.h&gt;
+#include &lt;SoftwareSerial.h&gt;
+
+SoftwareSerial fingerSerial(2, 3); // Arduino RX, TX
+Adafruit_Fingerprint finger = Adafruit_Fingerprint(&amp;fingerSerial);
+
+uint8_t id = 1; // Change to an unused ID before each enrolment
+
+uint8_t readFingerprint(uint8_t slot) {
+  int p = -1;
+  Serial.println(\"Place the same finger on the sensor...\");
+  while (p != FINGERPRINT_OK) {
+    p = finger.getImage();
+    if (p == FINGERPRINT_NOFINGER) delay(100);
+    else if (p != FINGERPRINT_OK) {
+      Serial.println(\"Could not read finger. Try again.\");
+      delay(500);
+    }
+  }
+
+  p = finger.image2Tz(slot);
+  if (p != FINGERPRINT_OK) {
+    Serial.println(\"Image conversion failed.\");
+    return p;
+  }
+  return FINGERPRINT_OK;
+}
+
+void waitForFingerRemoval() {
+  Serial.println(\"Remove your finger...\");
+  delay(1000);
+  while (finger.getImage() != FINGERPRINT_NOFINGER) delay(100);
+}
+
+void setup() {
+  Serial.begin(9600);
+  fingerSerial.begin(57600);
+  finger.begin(57600);
+
+  if (!finger.verifyPassword()) {
+    Serial.println(\"Sensor not detected. Check wiring.\");
+    while (true) delay(1000);
+  }
+
+  Serial.print(\"Enrolling fingerprint ID: \");
+  Serial.println(id);
+
+  if (readFingerprint(1) != FINGERPRINT_OK) return;
+  waitForFingerRemoval();
+
+  Serial.println(\"Place the SAME finger again...\");
+  if (readFingerprint(2) != FINGERPRINT_OK) return;
+
+  int p = finger.createModel();
+  if (p != FINGERPRINT_OK) {
+    Serial.println(\"The two scans did not match. Run again.\");
+    return;
+  }
+
+  p = finger.storeModel(id);
+  if (p == FINGERPRINT_OK) {
+    Serial.println(\"Fingerprint enrolled successfully.\");
+  } else {
+    Serial.println(\"Could not save fingerprint. Check ID / sensor memory.\");
+  }
+}
+
+void loop() {
+  // Enrolment runs once after reset.
+}</code></pre>
+ <div class="note">To register another person, change <code>id = 1</code> to an unused ID (for example 2), upload the enrolment sketch again and repeat the process. Do not enrol over an ID you need to keep.</div>
+</section>
+<section class="section" id="testing">
+ <h2>7. Testing and troubleshooting</h2>
+ <table><thead><tr><th>Test</th><th>Action</th><th>Expected result</th></tr></thead><tbody>
+ <tr><td>Valid user</td><td>Scan an enrolled finger</td><td>Green LED; relay unlocks for 5 seconds</td></tr>
+ <tr><td>Unknown user</td><td>Scan a non-enrolled finger</td><td>Red LED and warning beep; remains locked</td></tr>
+ <tr><td>Sensor disconnected</td><td>Power up without sensor connection</td><td>Error message; no unlock</td></tr>
+ <tr><td>Repeat scan</td><td>Scan valid finger after relocking</td><td>Unlocks again as configured</td></tr>
+ <tr><td>Power restart</td><td>Restart controller</td><td>Starts in locked state; templates remain in sensor memory</td></tr>
+ </tbody></table>
+ <h3 style="margin-top:22px">Common problems</h3>
+ <ul>
+  <li><b>Sensor not detected:</b> verify TX/RX are crossed, check supply voltage, ground and baud rate.</li>
+  <li><b>Fingerprint not matching:</b> enrol the finger again, keep the finger steady and clean the sensor surface.</li>
+  <li><b>Relay works backwards:</b> change <code>RELAY_UNLOCK</code> and <code>RELAY_LOCK</code> for your relay board's input logic.</li>
+  <li><b>Lock does not move:</b> check lock voltage/current and the separate power supply; never draw lock current from Arduino.</li>
+  <li><b>Arduino resets when lock switches:</b> use a properly rated separate supply, suitable suppression and good wiring.</li>
+ </ul>
+ <div class="checklist card"><h3>Demonstration checklist</h3>
+ <label><input type="checkbox"> Fingerprint sensor detected</label>
+ <label><input type="checkbox"> At least one authorised fingerprint enrolled</label>
+ <label><input type="checkbox"> Valid fingerprint unlocks the prototype</label>
+ <label><input type="checkbox"> Unknown fingerprint is rejected</label>
+ <label><input type="checkbox"> Door returns to locked state</label>
+ <label><input type="checkbox"> Wiring and terminals are secured</label>
+ </div>
+</section>
+<section class="section" id="report">
+ <h2>8. Project report content</h2>
+ <div class="card"><h3>Abstract</h3><p>The Biometric Smart Door Lock System is an embedded access-control prototype that uses fingerprint recognition to authenticate users. A fingerprint module stores enrolled templates and performs matching. An Arduino Uno reads the match result and controls a relay to operate an electronic lock. The prototype provides an alternative to conventional key-based access and demonstrates the application of embedded programming and biometric authentication.</p></div>
+ <div class="grid" style="margin-top:15px">
+  <div class="card"><h3>Expected outcome</h3><p>Only enrolled fingerprints trigger the unlock action. Unknown fingerprints are denied, with visual and audio feedback.</p></div>
+  <div class="card"><h3>Limitations</h3><p>Prototype security depends on sensor quality, wiring, power reliability and physical protection. A basic relay system is not a certified building-security product.</p></div>
+  <div class="card"><h3>Future enhancements</h3><p>Add an administrator menu, I²C LCD, RTC timestamp, SD-card access log, Wi-Fi alerts, backup battery and tamper detection.</p></div>
+ </div>
+ <h3 style="margin-top:22px">Suggested report chapters</h3>
+ <ol><li>Introduction and problem statement</li><li>Literature review and existing systems</li><li>Requirements and system design</li><li>Hardware components and circuit connections</li><li>Software algorithm and implementation</li><li>Testing, results and discussion</li><li>Conclusion and future scope</li><li>References and source code appendix</li></ol>
+ <div class="note warning"><b>Academic note:</b> Treat this as a project starter. Verify every pin and voltage against the exact parts you buy, test the circuit safely, understand the code and adapt it to your supervisor's requirements. Do not claim features such as cloud logging or encryption unless you actually implement and test them.</div>
+</section>
+</main>
+<footer>Biometric Smart Door Lock System · Computer Science Project Guide<br><span class="small">Single-file project website · Edit this page to add your name, registration number, guide and KIIT project details.</span></footer>
+<script>
+function copyCode(id,button){
+ const text=document.getElementById(id).innerText;
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(text).then(()=>{const old=button.textContent;button.textContent='Copied!';setTimeout(()=>button.textContent=old,1500);});
+ }else{
+  const area=document.createElement('textarea');area.value=text;document.body.appendChild(area);area.select();
+  try{document.execCommand('copy');button.textContent='Copied!';setTimeout(()=>button.textContent='Copy code',1500);}catch(e){button.textContent='Select code manually';}
+  area.remove();
+ }
+}
+</script>
+</body>
+</html>
